@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Our Staff — Discovery Montessori</title>
+<meta name="claude:search" content="Meet Our Staff page for a Montessori preschool website. Three staff profile cards with photo, name and role; hovering or clicking a card reveals that person's About me, My experience and Things I love. Olive green, mustard and cream brand colors with a hummingbird logo, like a school team or teacher bio page. Profiles load from a spreadsheet.">
+<link rel="icon" href="assets/images/hummingbird.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Lato:wght@400;700&family=Montserrat:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--olive:#657633;--olive-d:#4E5B27;--mustard:#EEBA2B;--cream:#F7F5EC;--butter:#FAF1D6;--ink:#1E1E0F;--line:#BEB950;--muted:#5B5B4C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Lato,sans-serif;overflow-x:clip}
+a{color:var(--olive)}a:hover{color:var(--olive-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 32px;border-radius:999px;font:600 14px/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.s{background:var(--mustard);color:var(--ink)}.s:hover{background:#E6C56D;color:var(--ink)}
+.nav a{font:600 12px/1 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.nav a:hover,.nav a[aria-current]{color:var(--olive)}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+@media(max-width:760px){.hide-sm{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:12px clamp(24px,6vw,80px);border-bottom:1px solid var(--line);background:#fff">
+<a href="index.html" aria-label="Discovery Montessori home"><img src="assets/images/logo.png" alt="Discovery Montessori Preschool" style="width:180px;height:auto;display:block"></a>
+<nav class="nav" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+<a class="hide-sm" href="index.html#about">About</a>
+<a class="hide-sm" href="index.html#enroll">Enrollment</a>
+<a class="hide-sm" href="index.html#families">For Our Families</a>
+<a class="hide-sm" href="staff.html" aria-current="page">Meet Our Staff</a>
+<a class="hide-sm" href="index.html#faq">FAQ</a>
+<a class="btn s" href="index.html#tour" style="font-size:13px">Schedule a tour</a>
+</nav>
+</header>
+
+<main>
+<style>
+.team{position:relative;overflow:hidden;background:var(--cream);padding:clamp(56px,8vw,96px) clamp(20px,8vw,120px)}
+.team-in{position:relative;max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.deco-bird{position:absolute;right:clamp(-40px,2vw,40px);top:24px;width:clamp(120px,16vw,200px);opacity:.9;pointer-events:none}
+.deco-flower{position:absolute;left:-30px;bottom:-30px;width:150px;opacity:.85;pointer-events:none}
+.team h1{margin:0;font:400 clamp(40px,6vw,64px)/1.05 Oswald,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--olive)}
+.team .script{margin:4px 0 0;font:clamp(28px,4vw,40px)/1.2 'Great Vibes',cursive;color:var(--olive)}
+.team .lede{margin:12px 0 0;max-width:620px;font-size:17px;color:var(--muted)}
+.note{font:13px/1.4 Montserrat,sans-serif;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:28px 20px 24px;border-radius:24px;background:#fff;border:1.5px solid var(--butter);transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--line)}
+.card[aria-selected=true]{background:var(--olive);border-color:var(--olive);color:#fff;box-shadow:0 18px 40px -20px rgba(30,30,15,.55)}
+.card:focus-visible{outline:3px solid var(--mustard);outline-offset:4px}
+.ph{position:relative;width:min(100%,180px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--butter);display:grid;place-items:center;border:5px solid #fff}
+.card[aria-selected=true] .ph{border-color:var(--mustard)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph span{font:400 56px/1 Oswald,sans-serif;color:var(--olive)}
+.ph small{position:absolute;bottom:22%;font:600 10px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nm{font:400 26px/1.1 Oswald,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.rl{font:600 12px/1.3 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.card[aria-selected=true] .rl{color:var(--mustard)}
+.hint{font:600 11px/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:.8}
+.card[aria-selected=true] .hint{color:#fff;opacity:.75}
+.panel{background:#fff;border-radius:28px;border:1.5px solid var(--line);padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:28px}
+.panel-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.panel-top h2{margin:0;font:400 clamp(28px,3.4vw,38px)/1.1 Oswald,sans-serif;text-transform:uppercase;color:var(--ink)}
+.panel-top p{margin:0;font:600 13px/1.3 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.col{background:var(--cream);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.col:nth-child(2){background:var(--butter)}
+.col h3{margin:0;display:flex;align-items:center;gap:10px;font:500 20px/1.2 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--olive)}
+.col h3 i{width:12px;height:12px;border-radius:50%;background:var(--mustard);flex:none}
+.col p{margin:0;font-size:16px;line-height:1.65;white-space:pre-line}
+.fade{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.status{min-height:1em}
+@media(max-width:600px){
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{padding:14px 6px;gap:8px;border-radius:18px}
+.ph{border-width:3px}.ph span{font-size:28px}.ph small,.hint{display:none}
+.nm{font-size:15px}.rl{font-size:9px;letter-spacing:.06em}
+.deco-flower{display:none}.deco-bird{width:96px;top:12px;right:-12px}
+}
+</style>
+<section class="team" aria-labelledby="team-title">
+<img class="deco-bird" src="assets/images/hummingbird.png" alt="">
+<img class="deco-flower" src="assets/images/flower.png" alt="">
+<div class="team-in">
+<div>
+<h1 id="team-title">Meet our staff</h1>
+<p class="script">the people who guide our days</p>
+<p class="lede">Our guides know every child by name. Hover over or tap a profile to get to know each of them.</p>
+</div>
+<div class="cards" id="cards" role="tablist" aria-label="Staff members"></div>
+<div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+<p class="note status" id="status"></p>
+</div>
+</section>
+</main>
+
+<footer style="background:var(--cream);padding:64px clamp(24px,8vw,120px) 32px;border-top:1px solid var(--line)">
+<div style="max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+<img src="assets/images/logo.png" alt="Discovery Montessori Preschool" style="width:220px;height:auto;align-self:flex-start">
+<div style="display:flex;flex-wrap:wrap;gap:40px 80px">
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font:600 12px/1.4 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)">Visit</span><span>5613 G Street</span><span>Sacramento, CA 95819</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font:600 12px/1.4 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)">Contact</span><a href="tel:9163423053" style="color:var(--ink)">916.342.3053</a><a href="index.html#tour" style="color:var(--ink)">Contact us</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font:600 12px/1.4 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--olive)">School</span><a href="index.html#about" style="color:var(--ink)">About</a><a href="index.html#enroll" style="color:var(--ink)">Enrollment</a><a href="index.html#families" style="color:var(--ink)">For Our Families</a><a href="staff.html" style="color:var(--ink)">Meet Our Staff</a></div>
+</div>
+</div>
+<div style="border-top:1px solid var(--line);padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font:13px/1.5 Montserrat,sans-serif;color:var(--muted)">
+<span>© 2026 Discovery Montessori Preschool · A parent-run cooperative</span>
+<span>License #340303488</span>
+</div>
+</div>
+</footer>
+
+<script>
+{
+  /* ===== Settings =====
+     SHEET_CSV_URL: paste your Google Sheet's "Publish to web" CSV link here
+     (File → Share → Publish to web → pick the sheet → Comma-separated values).
+     Leave it empty to use data/staff.csv from this site.
+     SAMPLE_NOTE: set to false once the sheet holds real staff. */
+  const SHEET_CSV_URL = "";
+  const LOCAL_CSV = "data/staff.csv";
+  const REFRESH_MINUTES = 2;
+  const SAMPLE_NOTE = true;
+
+  const SECTIONS = [
+    ["about_me", "About me"],
+    ["my_experience", "My experience"],
+    ["things_i_love", "Things I love"]
+  ];
+  const cardsEl = document.getElementById("cards");
+  const panelEl = document.getElementById("panel");
+  const statusEl = document.getElementById("status");
+  let staff = [];
+  let active = 0;
+  let lastText = "";
+
+  function parseCSV(text) {
+    const rows = []; let row = [], cell = "", q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    const head = (rows.shift() || []).map(h => h.trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""));
+    return rows
+      .filter(r => r.some(v => v.trim() !== ""))
+      .map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])))
+      .filter(p => p.name);
+  }
+
+  function photoURL(v) {
+    if (!v) return "";
+    const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+    if (drive) return "https://lh3.googleusercontent.com/d/" + drive[1];
+    if (/^https:\/\//i.test(v)) return v;
+    if (!/^[a-z]+:/i.test(v) && !v.startsWith("//")) return v;
+    return "";
+  }
+
+  function initials(name) {
+    return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+  }
+
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function photoNode(p) {
+    const wrap = el("div", "ph");
+    const src = photoURL(p.photo);
+    const fallback = () => {
+      wrap.replaceChildren(el("span", "", initials(p.name)), el("small", "", "Photo coming soon"));
+    };
+    if (src) {
+      const img = new Image();
+      img.alt = p.name;
+      img.loading = "lazy";
+      img.onerror = fallback;
+      img.src = src;
+      wrap.append(img);
+    } else fallback();
+    return wrap;
+  }
+
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
+
+  function renderCards() {
+    cardsEl.replaceChildren(...staff.map((p, i) => {
+      const b = el("button", "card");
+      b.type = "button";
+      b.id = "tab-" + i;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "panel");
+      b.append(photoNode(p), el("span", "nm", p.name), el("span", "rl", p.role || ""), el("span", "hint", finePointer.matches ? "Hover to read more" : "Tap to read more"));
+      b.addEventListener("click", () => select(i, true));
+      b.addEventListener("mouseenter", () => { if (finePointer.matches) select(i); });
+      b.addEventListener("keydown", e => {
+        const k = e.key;
+        let n = null;
+        if (k === "ArrowRight" || k === "ArrowDown") n = (i + 1) % staff.length;
+        if (k === "ArrowLeft" || k === "ArrowUp") n = (i - 1 + staff.length) % staff.length;
+        if (k === "Home") n = 0;
+        if (k === "End") n = staff.length - 1;
+        if (n !== null) { e.preventDefault(); select(n); cardsEl.children[n].focus(); }
+      });
+      return b;
+    }));
+    select(Math.min(active, staff.length - 1), false, true);
+  }
+
+  function select(i, fromClick, force) {
+    if (i === active && !force) return;
+    active = i;
+    [...cardsEl.children].forEach((c, j) => {
+      c.setAttribute("aria-selected", j === i ? "true" : "false");
+      c.tabIndex = j === i ? 0 : -1;
+    });
+    const p = staff[i];
+    panelEl.setAttribute("aria-labelledby", "tab-" + i);
+    const top = el("div", "panel-top");
+    top.append(el("h2", "", p.name), el("p", "", p.role || ""));
+    const cols = el("div", "cols");
+    SECTIONS.forEach(([key, label]) => {
+      const c = el("div", "col");
+      const h = el("h3");
+      h.append(el("i"), document.createTextNode(label));
+      c.append(h, el("p", "", p[key] || "Coming soon."));
+      cols.append(c);
+    });
+    panelEl.replaceChildren(top, cols);
+    panelEl.classList.remove("fade"); void panelEl.offsetWidth; panelEl.classList.add("fade");
+    if (fromClick && innerWidth < 760) panelEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  async function getText(url) {
+    const r = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    return r.text();
+  }
+
+  async function load() {
+    let text = "", source = "";
+    if (SHEET_CSV_URL) {
+      try { text = await getText(SHEET_CSV_URL); source = "sheet"; } catch (e) { text = ""; }
+    }
+    if (!text) {
+      try { text = await getText(LOCAL_CSV); source = "local"; } catch (e) { text = ""; }
+    }
+    if (!text) {
+      if (!staff.length) statusEl.textContent = "Staff profiles couldn't load right now. Please refresh the page.";
+      return;
+    }
+    if (text === lastText) return;
+    const parsed = parseCSV(text);
+    if (!parsed.length) return;
+    lastText = text;
+    staff = parsed;
+    renderCards();
+    statusEl.textContent = SAMPLE_NOTE ? "Sample profiles: names, roles, text and photos are placeholders until the staff spreadsheet is filled in." : "";
+  }
+
+  load();
+  if (SHEET_CSV_URL) {
+    setInterval(load, REFRESH_MINUTES * 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  }
+}
+</script>
+</body>
+</html>
