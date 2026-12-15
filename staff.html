@@ -71,7 +71,7 @@ a{color:var(--olive)}a:hover{color:var(--olive-d)}
 .col:nth-child(2){background:var(--butter)}
 .col h3{margin:0;display:flex;align-items:center;gap:10px;font:500 20px/1.2 Oswald,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--olive)}
 .col h3 i{width:12px;height:12px;border-radius:50%;background:var(--mustard);flex:none}
-.col p{margin:0;font-size:16px;line-height:1.65;white-space:pre-line}
+.txt{display:flex;flex-direction:column;gap:12px}.col p{margin:0;font-size:16px;line-height:1.65}.col strong{color:var(--olive-d)}
 .fade{animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .status{min-height:1em}
@@ -123,10 +123,10 @@ a{color:var(--olive)}a:hover{color:var(--olive-d)}
      (File → Share → Publish to web → pick the sheet → Comma-separated values).
      Leave it empty to use data/staff.csv from this site.
      SAMPLE_NOTE: set to false once the sheet holds real staff. */
-  const SHEET_CSV_URL = "";
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQk4v_NyDRIIRP26xWjaSYfUhtHLICcASPARculrtpMcB0SGLQX9rlGJL3E5peTnE6X17q4f8IG1-ye/pub?gid=1226166244&single=true&output=csv";
   const LOCAL_CSV = "data/staff.csv";
   const REFRESH_MINUTES = 2;
-  const SAMPLE_NOTE = true;
+  const SAMPLE_NOTE = false;
 
   const SECTIONS = [
     ["about_me", "About me"],
@@ -199,6 +199,22 @@ a{color:var(--olive)}a:hover{color:var(--olive-d)}
     return wrap;
   }
 
+  /* Text keeps the sheet's line breaks; a line like "Books: ..." gets a bold label. */
+  function textBlock(str) {
+    const wrap = el("div", "txt");
+    str.split(/\n{2,}/).forEach(para => {
+      const pEl = el("p");
+      para.split("\n").forEach((line, i) => {
+        if (i) pEl.append(document.createElement("br"));
+        const m = line.match(/^([A-Za-z][\w '&-]{1,24}):\s+(.+)$/);
+        if (m) { pEl.append(el("strong", "", m[1] + ": "), document.createTextNode(m[2])); }
+        else pEl.append(document.createTextNode(line));
+      });
+      wrap.append(pEl);
+    });
+    return wrap;
+  }
+
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
 
   function renderCards() {
@@ -241,7 +257,7 @@ a{color:var(--olive)}a:hover{color:var(--olive-d)}
       const c = el("div", "col");
       const h = el("h3");
       h.append(el("i"), document.createTextNode(label));
-      c.append(h, el("p", "", p[key] || "Coming soon."));
+      c.append(h, textBlock(p[key] || "Coming soon."));
       cols.append(c);
     });
     panelEl.replaceChildren(top, cols);
